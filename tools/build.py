@@ -160,7 +160,7 @@ def header(active=None):
 FOOTER = f"""<footer>
   <div class="wrap">
     <span class="script">{BRAND}</span>
-    <span>© {TODAY.year} {BRAND}<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
+    <span>© {TODAY.year} {BRAND}<a href="/prayer-journal-app/">Prayer journal app</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span>
   </div>
 </footer>"""
 
@@ -200,6 +200,9 @@ def sheet_html(key, t, slug):
 
 
 def block_html(b, slug, known, idx):
+    if "gallery" in b:
+        shots = "".join(f'<div class="shot"><img src="{esc(g["src"])}" alt="{esc(g["alt"])}" width="540" height="960" loading="lazy"></div>' for g in b["gallery"])
+        return f'<div class="gallery" tabindex="0" aria-label="App screenshots">{shots}</div>'
     if "p" in b:
         return f"<p>{inline(b['p'], slug, known)}</p>"
     if "h3" in b:
@@ -253,15 +256,26 @@ def block_html(b, slug, known, idx):
     return ""
 
 
-APP_PANEL = """<section class="block" style="padding-top:24px"><div class="wrap">
+PLAY_URL = "https://play.google.com/store/apps/details?id=com.weglobe.prayerjournalforwomen&referrer=utm_source%3Dmydiaryjournal%26utm_medium%3Dweb"
+PLAY_SVG = '<svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M1 1l12 11L1 23c-.6-.3-1-1-1-1.7V2.7C0 2 .4 1.3 1 1z" fill="#34A853"/><path d="M17 8l-4 4 4 4 4-2.3c1.2-.7 1.2-2.7 0-3.4z" fill="#FBBC04"/><path d="M1 1l12 11 4-4L3.2.4C2.4-.1 1.6 0 1 1z" fill="#4285F4"/><path d="M13 12L1 23c.6.6 1.4.7 2.2.3L17 16z" fill="#EA4335"/></svg>'
+PLAY_BUTTON = f'<a class="play" href="{PLAY_URL}" rel="noopener">{PLAY_SVG}<span><small>Get it free on</small>Google Play</span></a>'
+
+APP_HERO = f"""<div class="app-hero no-print">
+  <img src="/assets/pjw-icon.webp" alt="Prayer Journal for Women app icon" width="72" height="72">
+  <div class="app-hero-text"><strong>Prayer Journal for Women</strong><span>Free · No ads · No account · Android</span></div>
+  {PLAY_BUTTON}
+</div>"""
+
+
+APP_PANEL = f"""<section class="block" style="padding-top:24px"><div class="wrap">
   <div class="app">
     <div>
       <div class="eyebrow">Our Android app</div>
       <h2>Prayer Journal for Women</h2>
       <p>52 weeks of Bible verses, reflection and prayer. A prayer list, answered prayers and a page for every day.</p>
       <div class="row">
-        <a class="play" href="/prayer-journal-for-women/"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M1 1l12 11L1 23c-.6-.3-1-1-1-1.7V2.7C0 2 .4 1.3 1 1z" fill="#34A853"/><path d="M17 8l-4 4 4 4 4-2.3c1.2-.7 1.2-2.7 0-3.4z" fill="#FBBC04"/><path d="M1 1l12 11 4-4L3.2.4C2.4-.1 1.6 0 1 1z" fill="#4285F4"/><path d="M13 12L1 23c.6.6 1.4.7 2.2.3L17 16z" fill="#EA4335"/></svg><span><small>Coming soon on</small>Google Play</span></a>
-        <a href="/prayer-journal-for-women/">See the app</a>
+        {PLAY_BUTTON}
+        <a href="/prayer-journal-app/">See the app</a>
       </div>
     </div>
     <div class="phones">
@@ -277,7 +291,7 @@ DIARY_CTA = """<div class="cta no-print"><div><div class="script">Write it down 
 def head(page, slug, schema):
     title = page["title"] if BRAND in page["title"] else f'{page["title"]} · {BRAND}' if len(page["title"]) <= 44 else page["title"]
     canonical = SITE + url(slug)
-    og_img = SITE + "/assets/og.png"
+    og_img = SITE + page.get("og", "/assets/og.png")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -326,7 +340,13 @@ def schema_for(page, slug, crumbs):
     if steps and page.get("howto", True):
         graph.append({"@type": "HowTo", "name": page["h1"], "step": [
             {"@type": "HowToStep", "position": i + 1, "name": plain(s["name"]), "text": plain(s["text"])} for i, s in enumerate(steps)]})
-    if page.get("type") == "tool" or page.get("app"):
+    if page.get("type") == "app":
+        graph.append({"@type": "MobileApplication", "name": "Prayer Journal for Women", "operatingSystem": "ANDROID",
+                      "applicationCategory": "LifestyleApplication", "url": canonical, "downloadUrl": PLAY_URL.split("&")[0],
+                      "image": SITE + "/assets/pjw-icon.webp", "description": page["description"],
+                      "screenshot": [SITE + g["src"] for sec in page.get("sections", []) for b in sec.get("blocks", []) for g in b.get("gallery", [])],
+                      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
+    elif page.get("type") == "tool" or page.get("app"):
         graph.append({"@type": "WebApplication", "name": BRAND, "url": SITE + "/", "applicationCategory": "LifestyleApplication",
                       "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
     return {"@context": "https://schema.org", "@graph": graph}
@@ -369,6 +389,8 @@ def render(page, slug, known, catalog):
     if page.get("template"):
         tpl = f'<div id="write" style="margin: 6px 0 40px">{sheet_html(page["template"].get("key", slug), page["template"], slug)}</div>'
 
+    if page.get("type") == "app":
+        top_tool = APP_HERO
     hub_html = ""
     if page.get("type") == "hub":
         groups = {}
@@ -401,7 +423,7 @@ def render(page, slug, known, catalog):
 
     faith = hub == "prayer-journal"
     cta = "" if page.get("type") in ("plain",) or faith or page.get("type") == "tool" else DIARY_CTA
-    byline = "" if page.get("type") in ("hub", "plain") else f'<div class="byline">By {BRAND} · Updated {TODAY.strftime("%B")} {TODAY.day}, {TODAY.year}</div>'
+    byline = "" if page.get("type") in ("hub", "plain", "app") else f'<div class="byline">By {BRAND} · Updated {TODAY.strftime("%B")} {TODAY.day}, {TODAY.year}</div>'
 
     return f"""{head(page, slug, schema)}
 <body>
@@ -424,7 +446,7 @@ def render(page, slug, known, catalog):
       {cta}
     </div>
   </div>
-  {APP_PANEL if faith else ''}
+  {APP_PANEL if faith and page.get('type') != 'app' else ''}
   {related}
 </main>
 {FOOTER}

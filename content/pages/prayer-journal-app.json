@@ -1,0 +1,96 @@
+{
+  "slug": "prayer-journal-app",
+  "keyword": "prayer journal app",
+  "section": "faith",
+  "type": "app",
+  "order": 1,
+  "toc": false,
+  "howto": false,
+  "og": "/assets/pjw-og.jpg",
+  "title": "Prayer Journal App for Women: Free on Google Play",
+  "description": "Prayer Journal for Women is a free Android prayer journal app: a Bible verse each week, a prayer list, answered prayers and daily pages. No ads, no account.",
+  "h1": "Prayer Journal for Women, the app",
+  "crumb": "Prayer journal app",
+  "card": "Our free Android app",
+  "eyebrow": "Free Android app",
+  "intro": "**Prayer Journal for Women** is a free prayer journal app for Android that looks and feels like a paper journal. Each week you get a Bible verse, a short reflection, a prayer page and a look back. Keep a prayer list, write down how God answers, and watch your year bloom one week at a time.",
+  "sections": [
+    {
+      "h2": "See inside the app",
+      "blocks": [
+        {"gallery": [
+          {"src": "/assets/pjw-1.webp", "alt": "Home screen with this week's Bible verse, Lamentations 3:22 to 23"},
+          {"src": "/assets/pjw-2.webp", "alt": "The weekly verse with the whole chapter to read"},
+          {"src": "/assets/pjw-3.webp", "alt": "Turning the pages of the week like a paper journal"},
+          {"src": "/assets/pjw-4.webp", "alt": "Reflect page with three questions and handwritten answers"},
+          {"src": "/assets/pjw-5.webp", "alt": "Pray now: one prayer card at a time"},
+          {"src": "/assets/pjw-6.webp", "alt": "Prayer list and answered prayers"},
+          {"src": "/assets/pjw-7.webp", "alt": "Journal view where each finished week blooms into a flower"},
+          {"src": "/assets/pjw-8.webp", "alt": "Ready made pages such as SOAP Bible study and ACTS prayer"}
+        ]}
+      ]
+    },
+    {
+      "h2": "What you do each week",
+      "blocks": [
+        {"p": "The app gives you one gentle plan for the whole year. Every week has four pages, and you can do them on any day that suits you."},
+        {"steps": [
+          {"name": "Read the verse", "text": "A Bible verse to read and hold onto, in the King James Version or the World English Bible. Tap to read the whole chapter around it."},
+          {"name": "Reflect", "text": "A short reflection and three questions to write about. You can write in a handwriting style on lined paper."},
+          {"name": "Pray", "text": "A prayer page where you thank Him, tell Him what is wrong, ask for what you need, and hand it over to Him."},
+          {"name": "Look back", "text": "At the end of the week, write what changed and what you want to remember. Your week then blooms into a flower in your journal."}
+        ]},
+        {"p": "There are 52 weeks in eight themes: God's Love, Who I Am in Him, Peace When I Worry, Strength for Hard Days, Trust and Provision, Grace and Forgiveness, Gratitude and Joy, and Faith and Purpose. When the year is done, you can start a second year with 52 new weeks of verses."}
+      ]
+    },
+    {
+      "h2": "A prayer list that shows you God's answers",
+      "blocks": [
+        {"p": "Write down who and what you are praying for. Choose the days you want to pray for each one, pin the most important ones to the top, and set a reminder to pray for someone at a time you choose."},
+        {"p": "Tap **Pray now** to go through today's prayers one card at a time. When God answers, tap **God answered this** and write how. Your answered prayers stay together on one page, so on a hard day you can look back on all He has done."},
+        {"verse": "Philippians 4:6"}
+      ]
+    },
+    {
+      "h2": "Pages for every day",
+      "blocks": [
+        {"ul": [
+          "**Today's page:** how your heart is, three things you are thankful for, and a short prayer.",
+          "**A calendar of your days,** so you can find any page again.",
+          "**Verses for how you feel:** anxious, tired, lonely, grateful and more.",
+          "**Ready made pages:** SOAP Bible study, ACTS prayer, sermon notes, a letter to God, prayers for your husband, children, family and friends, and a praise report."
+        ]},
+        {"p": "If you like to plan your own pages, the guides on this site can help: [prayer journal prompts](/prayer-journal-prompts/), the [ACTS prayer method](/prayer-journal-acts/) and [how to journal the Bible](/how-to-journal-the-bible/)."}
+      ]
+    },
+    {
+      "h2": "Private by design",
+      "blocks": [
+        {"p": "What you write to God is between you and Him. The app has **no ads and no account**, and it has no internet access, so your journal stays on your phone. Google Play lists it as collecting no data and sharing no data."},
+        {"ul": [
+          "Lock the journal with your fingerprint or screen lock.",
+          "Your writing saves as you type.",
+          "Deleted pages stay in Recently deleted for 30 days.",
+          "Save a backup file to Google Drive and bring it back on a new phone.",
+          "Print any page or save it as a PDF."
+        ]},
+        {"tip": "Reminders on the lock screen only say \"Time to pray\", so nobody sees your prayers over your shoulder."}
+      ]
+    },
+    {
+      "h2": "Who the app is for",
+      "blocks": [
+        {"p": "It is made for women who want to pray more and feel close to God, but find a blank notebook hard to start. It suits busy moms, students, women who are new to faith and women who have journaled for years and want something calm on their phone."},
+        {"p": "If you prefer paper, you can still start right here with our free [prayer journal template](/prayer-journal-template/) or the [prayer journal for women](/prayer-journal-for-women/) guide, and print any page."}
+      ]
+    }
+  ],
+  "faq": [
+    {"q": "Is the Prayer Journal for Women app free?", "a": "Yes. The app is free to download on Google Play. It has no ads and there is nothing to sign up for. You get all 52 weeks, the prayer list, answered prayers, daily pages and the ready made pages without paying."},
+    {"q": "Is there an iPhone version?", "a": "Not yet. Prayer Journal for Women is an Android app on Google Play. On an iPhone you can use the free prayer journal pages on this site in your browser and print them or save them as a PDF."},
+    {"q": "Which Bible version does the app use?", "a": "You can choose the King James Version or the World English Bible. Both are in the public domain. You can switch between them at any time in the app settings, and every weekly verse comes with the whole chapter to read."},
+    {"q": "Is my prayer journal private?", "a": "Yes. The app has no internet access and no account, so what you write stays on your phone. You can lock it with your fingerprint or screen lock, and lock screen reminders only say Time to pray. To move phones, save a backup file and open it on the new phone."},
+    {"q": "What happens after 52 weeks?", "a": "When you finish the year, you can start Year 2 with 52 new weeks of verses, reflections and prayers. Your first year stays in your journal, so you can look back on every week and every answered prayer."}
+  ],
+  "related": ["prayer-journal-for-women", "prayer-journal-prompts", "prayer-journal-template", "how-to-start-a-prayer-journal", "prayer-journal-acts", "devotional-journal-for-women"]
+}

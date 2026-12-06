@@ -296,5 +296,16 @@ footer .script { font-size: 24px; }
 }
 #print-root { display: none; }
 
+/* app landing page */
+.app-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 6px 0 40px; padding: 18px 20px; border-radius: 22px; background: var(--rose); }
+.app-hero img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 18px -8px rgba(60,30,30,.4); }
+.app-hero-text { flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px; }
+.app-hero-text strong { font: 700 22px/1.2 "Lora", Georgia, serif; color: var(--ink); }
+.app-hero-text span { font-size: 15px; color: var(--soft); }
+.gallery { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; margin: 10px 0 8px; }
+.gallery .shot { flex: 0 0 200px; scroll-snap-align: start; border-radius: 26px; padding: 7px; background: #1F1A1D; box-shadow: 0 18px 30px -16px rgba(60,30,30,.45); }
+.gallery img { display: block; width: 100%; height: auto; border-radius: 20px; }
+@media (max-width: 600px) { .gallery .shot { flex-basis: 64%; } }
+
 /* off-screen parts of long pages are laid out only when scrolled near */
 .prose > *:nth-child(n+6), footer { content-visibility: auto; contain-intrinsic-size: auto 160px; }
