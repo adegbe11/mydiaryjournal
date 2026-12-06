@@ -296,6 +296,12 @@ footer .script { font-size: 24px; }
 }
 #print-root { display: none; }
 
+.hero-app { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; margin-top: 30px; padding-top: 24px; border-top: 1.5px dashed var(--line); }
+.hero-app-name { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.hero-app-name img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 6px 14px -6px rgba(60,30,30,.4); }
+.hero-app-name strong { display: block; font: 700 17px/1.25 "Lora", Georgia, serif; }
+.hero-app-name small { display: block; font-size: 14px; color: var(--soft); }
+
 /* app landing page */
 .app-hero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 6px 0 40px; padding: 18px 20px; border-radius: 22px; background: var(--rose); }
 .app-hero img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 8px 18px -8px rgba(60,30,30,.4); }

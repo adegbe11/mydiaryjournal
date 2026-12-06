@@ -92,6 +92,11 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
+    // one address for every page: https, no www (http and www copies split rankings)
+    if (url.hostname.endsWith('mydiaryjournal.com') && (url.protocol === 'http:' || url.hostname !== 'mydiaryjournal.com')) {
+      return redirect('https://mydiaryjournal.com' + normalize(path) + url.search, 301);
+    }
+
     const target = normalize(path);
     if (target !== path) return redirect(target + url.search);
 

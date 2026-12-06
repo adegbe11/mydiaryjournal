@@ -308,6 +308,7 @@ def head(page, slug, schema):
 <meta property="og:image" content="{og_img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF6EF">
+<meta name="robots" content="max-image-preview:large">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
