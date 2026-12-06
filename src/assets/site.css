@@ -26,6 +26,7 @@
     --tape-rose: #7A4A55; --tape-sage: #46594C; --tape-gold: #6E6040;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -12px rgba(0,0,0,.6);
     --grain-opacity: .12;
+  --play-edge: #8A8590;
   }
 }
 :root[data-theme="dark"] {
@@ -37,6 +38,7 @@
   --tape-rose: #7A4A55; --tape-sage: #46594C; --tape-gold: #6E6040;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px -12px rgba(0,0,0,.6);
   --grain-opacity: .12;
+  --play-edge: #8A8590;
 }
 
 * { box-sizing: border-box; }
@@ -138,7 +140,7 @@ section.block { padding: 64px 0; }
 .app h2 { margin-bottom: 12px; }
 .app p { font-size: 19px; margin: 0 0 22px; max-width: 34ch; }
 .app .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.play { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; background: #1A1A1A; color: #fff; text-decoration: none; font: 600 15px var(--sans); }
+.play { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; background: #1A1A1A; border: 1px solid var(--play-edge, #1A1A1A); color: #fff; text-decoration: none; font: 600 15px var(--sans); }
 .play small { display: block; font-size: 11px; font-weight: 500; opacity: .75; line-height: 1; }
 .phones { position: relative; height: 470px; }
 .phone { position: absolute; width: 230px; border-radius: 30px; padding: 8px; background: #1F1A1D; box-shadow: 0 30px 50px -20px rgba(60,30,30,.45); }
