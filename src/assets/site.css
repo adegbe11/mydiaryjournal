@@ -1,10 +1,11 @@
 /* My Diary Journal: one stylesheet for every page. Paper journal look shared with the Prayer Journal for Women app. */
-@font-face { font-family: "Caveat"; src: url(/assets/caveat.ttf) format("truetype"); font-display: swap; }
-@font-face { font-family: "Dancing Script"; src: url(/assets/dancing_script.ttf) format("truetype"); font-display: swap; }
-@font-face { font-family: "Lora"; src: url(/assets/lora.ttf) format("truetype"); font-display: swap; }
-@font-face { font-family: "Lora"; src: url(/assets/lora_italic.ttf) format("truetype"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(/assets/caveat.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Dancing Script"; src: url(/assets/dancing_script.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lora"; src: url(/assets/lora.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Lora"; src: url(/assets/lora_italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
 
 :root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .47 0 0 0 0 .35 0 0 0 0 .2 .16 0 0 0 -.05'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
   --bg: #FBF6EF; --sunken: #F4ECE2; --page: #FDF9F1; --edge: #EADFCF;
   --ink: #2B2430; --soft: #6E6470; --line: #E7DCD2;
   --rule: #D9E2EA; --margin: #F0B3B8; --hand: #2E3B66;
@@ -43,7 +44,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 20px; }
 body { margin: 0; background: var(--bg); color: var(--ink); position: relative; font: 17px/1.65 "Lora", Georgia, serif; }
 body::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-  background: url(/assets/paper_grain.png) repeat; background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background: var(--grain) repeat; background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply;
 }
 a { color: var(--green); }
 img { max-width: 100%; }
@@ -84,7 +85,7 @@ nav.main a:hover, nav.main a[aria-current] { opacity: 1; color: var(--green); }
 }
 .paper::before, .card::before, .app::before, .note::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: url(/assets/paper_grain.png) repeat; background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply;
+  background: var(--grain) repeat; background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply;
 }
 .paper .margin { position: absolute; top: 0; bottom: 0; left: 52px; width: 4px; border-left: 1.5px solid var(--margin); border-right: 1.5px solid var(--margin); opacity: .85; }
 .paper .spine { position: absolute; top: 0; bottom: 0; left: 0; width: 22px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, rgba(0,0,0,.07), transparent); }
@@ -215,7 +216,7 @@ section.block { padding: 64px 0; }
 /* Fill-in template sheet */
 .sheet { position: relative; background: var(--page); border-radius: 6px 14px 14px 6px; padding: 34px 34px 26px 74px; isolation: isolate;
   box-shadow: 3px 4px 0 -1px var(--page), 4px 5px 0 -1px var(--edge), var(--shadow); }
-.sheet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: url(/assets/paper_grain.png); background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply; }
+.sheet::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; background: var(--grain); background-size: 256px; opacity: var(--grain-opacity); mix-blend-mode: multiply; }
 .sheet .margin { position: absolute; top: 0; bottom: 0; left: 52px; width: 4px; border-left: 1.5px solid var(--margin); border-right: 1.5px solid var(--margin); opacity: .85; }
 .sheet .sheet-name { font-family: "Dancing Script", cursive; font-weight: 700; color: var(--green); font-size: 40px; margin: 0 0 8px; line-height: 1.1; }
 .sheet .field { margin-top: 14px; }
@@ -294,3 +295,6 @@ footer .script { font-size: 24px; }
   .paper, .sheet, .example, .verse { box-shadow: none !important; }
 }
 #print-root { display: none; }
+
+/* off-screen parts of long pages are laid out only when scrolled near */
+.prose > *:nth-child(n+6), footer { content-visibility: auto; contain-intrinsic-size: auto 160px; }

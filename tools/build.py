@@ -19,7 +19,7 @@ SRC, OUT, CONTENT = (os.path.join(ROOT, d) for d in ("src", "site", "content"))
 SITE = "https://mydiaryjournal.com"
 BRAND = "My Diary Journal"
 TODAY = dt.date(2026, 10, 11)
-VERSION = "11"  # cache buster for site.css and site.js
+VERSION = "12"  # cache buster for site.css and site.js
 
 SECTIONS = {
     "Diary and journal tools (write online, private, no sign up)": "tools",
@@ -178,7 +178,7 @@ def diary_html(title_ph="Dear diary,", hint="What happened today?", kind="diary"
   <input class="page-title" placeholder="{esc(title_ph)}" aria-label="Page title">
   <p class="diary-prompt hand" hidden style="font-size:24px; color: var(--soft); margin: 2px 0 6px"></p>
   <textarea class="lined" rows="{rows}" placeholder="{esc(hint)}" aria-label="Write here"></textarea>
-  <div class="bar"></div>
+  <div class="bar"><button class="btn primary" data-a="new" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>New page</button><button class="btn" data-a="mine" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>My pages</span></button><button class="btn" data-a="print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Print</button><button class="btn" data-a="lock" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button><span class="saved">Saved</span></div>
   <div class="pages"></div>
 </div>"""
 
@@ -297,8 +297,9 @@ def head(page, slug, schema):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/assets/dancing_script.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="/assets/caveat.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/dancing_script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/lora.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={VERSION}">
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>"""
@@ -519,6 +520,18 @@ def main():
           "intro": "The page may have moved. Try the [online diary](/) or the [journal prompts](/journal-prompts/)."}
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(render(nf, "404", known, catalog).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="canonical"'))
+
+    # put the stylesheet inside every page, so nothing blocks the first paint
+    css = open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read()
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s*\n\s*", "\n", css).strip()
+    for d, _, files in os.walk(OUT):
+        for fn in files:
+            if fn.endswith(".html"):
+                fp = os.path.join(d, fn)
+                doc = open(fp, encoding="utf-8").read()
+                doc = re.sub(r'<link rel="stylesheet" href="/assets/site\.css[^"]*">', lambda m: "<style>" + css + "</style>", doc)
+                open(fp, "w", encoding="utf-8", newline="\n").write(doc)
 
     # sitemap and robots
     urls = [""] + sorted(s for s in catalog if s)

@@ -41,7 +41,8 @@
   function diary(box) {
     const $ = s => box.querySelector(s);
     const kind = box.dataset.kind || "diary";
-    box.querySelector(".bar").innerHTML =
+    const bar = box.querySelector(".bar");
+    if (!bar.children.length) bar.innerHTML =
       `<button class="btn primary" data-a="new" type="button">${icon.plus}New page</button>` +
       `<button class="btn" data-a="mine" type="button">${icon.list}<span>My pages</span></button>` +
       `<button class="btn" data-a="print" type="button">${icon.print}Print</button>` +
@@ -54,9 +55,14 @@
     let prompt = "";
 
     const minH = (parseInt(text.getAttribute("rows"), 10) || 8) * 40;
-    function grow() { text.style.height = "auto"; text.style.height = Math.max(text.scrollHeight, minH) + "px"; }
+    function grow() {
+      // an empty page needs no measuring, which keeps the first load quick
+      if (!text.value) { if (text.style.height) text.style.height = ""; return; }
+      text.style.height = "auto"; text.style.height = Math.max(text.scrollHeight, minH) + "px";
+    }
     function show(p) {
-      $(".date").textContent = longDate(p ? p.created : Date.now());
+      const day = longDate(p ? p.created : Date.now()), dateEl = $(".date");
+      if (dateEl.textContent !== day) dateEl.textContent = day;
       title.value = p ? p.title : ""; text.value = p ? p.text : "";
       setPrompt(p ? p.prompt || "" : "");
       grow();
@@ -81,7 +87,8 @@
 
     function renderList() {
       pages = store.get(KEY, []);
-      box.querySelector('[data-a="mine"] span').textContent = pages.length ? `My pages (${pages.length})` : "My pages";
+      const mine = box.querySelector('[data-a="mine"] span'), label = pages.length ? `My pages (${pages.length})` : "My pages";
+      if (mine.textContent !== label) mine.textContent = label;
       list.replaceChildren();
       if (!pages.length) { const p = document.createElement("p"); p.className = "saved"; p.style.padding = "12px 0"; p.textContent = "Your pages will show here."; list.append(p); return; }
       for (const p of pages) {
@@ -133,7 +140,7 @@
     const fields = el.querySelectorAll("[data-f]");
     fields.forEach(f => {
       if (data[f.dataset.f] != null) f.value = data[f.dataset.f];
-      const grow = () => { if (f.tagName === "TEXTAREA") { f.style.height = "auto"; f.style.height = f.scrollHeight + "px"; } };
+      const grow = () => { if (f.tagName === "TEXTAREA" && f.value) { f.style.height = "auto"; f.style.height = f.scrollHeight + "px"; } };
       grow();
       f.addEventListener("input", () => { data[f.dataset.f] = f.value; store.set(key, data); grow(); const s = el.querySelector(".saved"); if (s) s.textContent = "Saved"; });
     });
